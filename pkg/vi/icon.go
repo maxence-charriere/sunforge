@@ -415,6 +415,9 @@ var (
 	CompasSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M14.19,14.19L6,18L9.81,9.81L18,6M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,10.9A1.1,1.1 0 0,0 10.9,12A1.1,1.1 0 0,0 12,13.1A1.1,1.1 0 0,0 13.1,12A1.1,1.1 0 0,0 12,10.9Z" />
 	</svg>`
+	PenBoxSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M19,19V5H5V19H19M19,3A2,2 0 0,1 21,5V19C21,20.11 20.1,21 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M16.7,9.35L15.7,10.35L13.65,8.3L14.65,7.3C14.86,7.08 15.21,7.08 15.42,7.3L16.7,8.58C16.92,8.79 16.92,9.14 16.7,9.35M7,14.94L13.06,8.88L15.12,10.94L9.06,17H7V14.94Z" />
+	</svg>`
 )
 
 const (
@@ -525,6 +528,7 @@ var (
 		{"contribute", HandExtendedSVG},
 		{"edit", PencilSVG},
 		{"edit on", PencilSVG},
+		{"write", PenBoxSVG},
 		{"format", FileDocumentEditSVG},
 		{"changes", FileDocumentEditSVG},
 		{"article format", FileDocumentEditSVG},
