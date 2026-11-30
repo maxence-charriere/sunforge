@@ -16,6 +16,7 @@ type MediaObject interface {
 	AsH3() MediaObject
 	AsHeader() MediaObject
 	AsA() MediaObject
+	AsDt() MediaObject
 	AsLi() MediaObject
 	InLi() MediaObject
 	AsButton() MediaObject
@@ -111,6 +112,11 @@ func (o *mediaObject) AsHeader() MediaObject {
 
 func (o *mediaObject) AsA() MediaObject {
 	o.IRoot = "a"
+	return o
+}
+
+func (o *mediaObject) AsDt() MediaObject {
+	o.IRoot = "dt"
 	return o
 }
 

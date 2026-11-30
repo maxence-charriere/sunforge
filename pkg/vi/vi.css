@@ -1570,7 +1570,7 @@ figure.vi-box {
 }
 
 .vi-markdown strong {
-  color: var(--text_color);
+  color: currentColor;
 }
 
 .vi-markdown blockquote {
@@ -2882,3 +2882,14 @@ div[data-vi="svg"] {
   box-sizing: border-box;
   border: 1px solid var(--line_color);
 }
+
+/*
+**
+** Overview
+**
+*/
+:root {}
+
+.vi-overview {}
+
+.vi-overview-entry {}
