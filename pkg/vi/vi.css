@@ -2888,8 +2888,42 @@ div[data-vi="svg"] {
 ** Overview
 **
 */
-:root {}
+:root {
+  --overview_padding: 3px 6px;
+  --overview_text_size: 13px;
+  --overview_border: 1px solid var(--line_color);
+}
 
-.vi-overview {}
+.vi-overview {
+  margin: 0;
+  padding: 0;
+}
 
-.vi-overview-entry {}
+.vi-overview-entry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  box-sizing: border-box;
+  border-bottom: var(--overview_border);
+  padding: var(--overview_padding);
+}
+
+.vi-overview-entry:first-of-type {
+  border-top: var(--overview_border);
+}
+
+.vi-overview-entry>dt {
+  grid-column: 1 / span 1;
+  grid-row: 1 / -1;
+  align-self: center;
+
+  font-size: var(--overview_text_size);
+}
+
+.vi-overview-entry>dd {
+  grid-column: 2 / -1;
+  grid-row: 1 / -1;
+  align-self: center;
+
+  font-size: var(--overview_text_size);
+}

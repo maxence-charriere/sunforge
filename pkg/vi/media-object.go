@@ -211,7 +211,9 @@ func (o *mediaObject) Class(v string) MediaObject {
 }
 
 func (o *mediaObject) SVGIcon(v string) MediaObject {
-	o.IMedia = NewSVG().Data(v)
+	if v != "" {
+		o.IMedia = NewSVG().Data(v)
+	}
 	return o
 }
 

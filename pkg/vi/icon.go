@@ -406,6 +406,9 @@ var (
 	ScriptSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M17.8,20C17.4,21.2 16.3,22 15,22H5C3.3,22 2,20.7 2,19V18H5L14.2,18C14.6,19.2 15.7,20 17,20H17.8M19,2H8C6.3,2 5,3.3 5,5V16H16V17C16,17.6 16.4,18 17,18H18V5C18,4.4 18.4,4 19,4C19.6,4 20,4.4 20,5V6H22V5C22,3.3 20.7,2 19,2Z" />
 	</svg>`
+	ClockSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z" />
+	</svg>`
 )
 
 const (
@@ -582,6 +585,8 @@ var (
 		{"add", PlusSVG},
 		{"pvp", SwordCrossSVG},
 		{"pve", ShieldCrownSVG},
+		{"user", AccountSVG},
+		{"author", AccountSVG},
 		{"accounts", AccountGroupSVG},
 		{"users", AccountGroupSVG},
 		{"sign-in providers", AccountGroupSVG},
@@ -680,6 +685,7 @@ var (
 		{"privacy rights", FileCheckSVG},
 		{"use of the website", PlaylistCheckSVG},
 		{"news", ScriptSVG},
+		{"published", ClockSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},

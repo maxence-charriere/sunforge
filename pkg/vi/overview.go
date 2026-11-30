@@ -3,6 +3,7 @@ package vi
 import (
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
 )
@@ -70,6 +71,8 @@ type OverviewEntry interface {
 	Titlef(format string, v ...any) OverviewEntry
 	Text(v string) OverviewEntry
 	Textf(format string, v ...any) OverviewEntry
+	Time(t time.Time, v string) OverviewEntry
+	Timef(t time.Time, format string, v ...any) OverviewEntry
 	Content(v app.UI) OverviewEntry
 }
 
@@ -107,6 +110,18 @@ func (e *overviewEntry) Textf(format string, v ...any) OverviewEntry {
 	return e.Text(fmt.Sprintf(format, v...))
 }
 
+func (e *overviewEntry) Time(t time.Time, v string) OverviewEntry {
+	return e.Content(
+		app.Time().
+			DateTime(t.Format(time.RFC3339)).
+			Text(v),
+	)
+}
+
+func (e *overviewEntry) Timef(t time.Time, format string, v ...any) OverviewEntry {
+	return e.Time(t, fmt.Sprintf(format, v...))
+}
+
 func (e *overviewEntry) Content(v app.UI) OverviewEntry {
 	if elems := app.FilterUIElems(v); len(elems) != 0 {
 		e.IContent = elems[0]
@@ -121,6 +136,7 @@ func (e *overviewEntry) Render() app.UI {
 		Body(
 			NewMediaObject().
 				AsDt().
+				SVGIcon(e.ISVGIcon).
 				Text(e.ITitle),
 			app.Dd().Body(e.IContent),
 		)
