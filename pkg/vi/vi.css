@@ -2889,7 +2889,7 @@ div[data-vi="svg"] {
 **
 */
 :root {
-  --overview_padding: 3px 6px;
+  --overview_padding: 5px 12px;
   --overview_text_size: 13px;
   --overview_border: 1px solid var(--line_color);
 }
