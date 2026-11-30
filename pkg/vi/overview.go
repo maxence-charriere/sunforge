@@ -14,7 +14,7 @@ type Overview interface {
 	ID(v string) Overview
 	IDf(format string, v ...any) Overview
 	Class(v ...string) Overview
-	Content(v ...OverviewEntry) Overview
+	Content(v ...app.UI) Overview
 }
 
 func NewOverview() Overview {
@@ -26,7 +26,7 @@ type overview struct {
 
 	IID      string
 	IClass   string
-	IEntries []OverviewEntry
+	IEntries []app.UI
 }
 
 func (o *overview) ID(v string) Overview {
@@ -43,9 +43,11 @@ func (o *overview) Class(v ...string) Overview {
 	return o
 }
 
-func (o *overview) Content(v ...OverviewEntry) Overview {
-	v = slices.DeleteFunc(v, func(e OverviewEntry) bool {
-		return e == nil
+func (o *overview) Content(v ...app.UI) Overview {
+	v = app.FilterUIElems(v...)
+	v = slices.DeleteFunc(v, func(e app.UI) bool {
+		_, entry := e.(*overviewEntry)
+		return !entry
 	})
 	o.IEntries = v
 	return o

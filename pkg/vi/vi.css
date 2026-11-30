@@ -2897,11 +2897,15 @@ div[data-vi="svg"] {
 .vi-overview {
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
 }
 
 .vi-overview-entry {
+  grid-column: 1 / -1;
+
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: subgrid;
   grid-template-rows: 1fr;
   box-sizing: border-box;
   border-bottom: var(--overview_border);
