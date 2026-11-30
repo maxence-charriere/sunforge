@@ -409,6 +409,12 @@ var (
 	ClockSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z" />
 	</svg>`
+	KeySVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M7 14C5.9 14 5 13.1 5 12S5.9 10 7 10 9 10.9 9 12 8.1 14 7 14M12.6 10C11.8 7.7 9.6 6 7 6C3.7 6 1 8.7 1 12S3.7 18 7 18C9.6 18 11.8 16.3 12.6 14H16V18H20V14H23V10H12.6Z" />
+	</svg>`
+	CompasSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M14.19,14.19L6,18L9.81,9.81L18,6M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,10.9A1.1,1.1 0 0,0 10.9,12A1.1,1.1 0 0,0 12,13.1A1.1,1.1 0 0,0 13.1,12A1.1,1.1 0 0,0 12,10.9Z" />
+	</svg>`
 )
 
 const (
@@ -591,6 +597,7 @@ var (
 		{"users", AccountGroupSVG},
 		{"sign-in providers", AccountGroupSVG},
 		{"sign in providers", AccountGroupSVG},
+		{"raids", AccountGroupSVG},
 		{"characters", AccountGroupSVG},
 		{"view account", AccountDetailsSVG},
 		{"view profile", AccountDetailsSVG},
@@ -686,6 +693,8 @@ var (
 		{"use of the website", PlaylistCheckSVG},
 		{"news", ScriptSVG},
 		{"published", ClockSVG},
+		{"mythic+", KeySVG},
+		{"delves", CompasSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
