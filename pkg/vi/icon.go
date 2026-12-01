@@ -271,6 +271,9 @@ var (
 	CheckBoldSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
 	</svg>`
+	CheckAllSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M0.41,13.41L6,19L7.41,17.58L1.83,12M22.24,5.58L11.66,16.17L7.5,12L6.07,13.41L11.66,19L23.66,7M18,7L16.59,5.58L10.24,11.93L11.66,13.34L18,7Z" />
+	</svg>`
 	TextBoxCheckSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M17,21L14.25,18L15.41,16.84L17,18.43L20.59,14.84L21.75,16.25M12.8,21H5C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H19A2,2 0 0,1 21,5V12.8C20.12,12.29 19.09,12 18,12L17,12.08V11H7V13H14.69C13.07,14.07 12,15.91 12,18C12,19.09 12.29,20.12 12.8,21M12,15H7V17H12M17,7H7V9H17" />
 	</svg>`
@@ -720,6 +723,8 @@ var (
 		{"restore", RestoreSVG},
 		{"restart", RestoreSVG},
 		{"reset", RestoreSVG},
+		{"mark all read", CheckAllSVG},
+		{"check all", CheckAllSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
