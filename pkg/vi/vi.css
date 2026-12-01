@@ -2893,6 +2893,7 @@ div[data-vi="svg"] {
   --overview_padding: 5px 12px;
   --overview_text_size: 13px;
   --overview_border: 1px solid var(--line_color);
+  --overview_content_gap: 6px;
 }
 
 .vi-overview {
@@ -2931,4 +2932,10 @@ div[data-vi="svg"] {
   align-self: center;
 
   font-size: var(--overview_text_size);
+}
+
+.vi-overview-entry-with-columns>dd {
+  display: flex;
+  align-items: center;
+  gap: var(--overview_content_gap);
 }

@@ -68,6 +68,7 @@ func (o *overview) Render() app.UI {
 type OverviewEntry interface {
 	app.Composer
 
+	WithColumns() OverviewEntry
 	SVGIcon(v string) OverviewEntry
 	Title(v string) OverviewEntry
 	Titlef(format string, v ...any) OverviewEntry
@@ -75,7 +76,7 @@ type OverviewEntry interface {
 	Textf(format string, v ...any) OverviewEntry
 	Time(t time.Time, v string) OverviewEntry
 	Timef(t time.Time, format string, v ...any) OverviewEntry
-	Content(v app.UI) OverviewEntry
+	Content(v ...app.UI) OverviewEntry
 }
 
 func NewOverviewEntry() OverviewEntry {
@@ -85,9 +86,15 @@ func NewOverviewEntry() OverviewEntry {
 type overviewEntry struct {
 	app.Compo
 
-	ISVGIcon string
-	ITitle   string
-	IContent app.UI
+	IWithColumns bool
+	ISVGIcon     string
+	ITitle       string
+	IContent     []app.UI
+}
+
+func (e *overviewEntry) WithColumns() OverviewEntry {
+	e.IWithColumns = true
+	return e
 }
 
 func (e *overviewEntry) SVGIcon(v string) OverviewEntry {
@@ -124,22 +131,21 @@ func (e *overviewEntry) Timef(t time.Time, format string, v ...any) OverviewEntr
 	return e.Time(t, fmt.Sprintf(format, v...))
 }
 
-func (e *overviewEntry) Content(v app.UI) OverviewEntry {
-	if elems := app.FilterUIElems(v); len(elems) != 0 {
-		e.IContent = elems[0]
-	}
+func (e *overviewEntry) Content(v ...app.UI) OverviewEntry {
+	e.IContent = app.FilterUIElems(v...)
 	return e
 }
 
 func (e *overviewEntry) Render() app.UI {
 	return app.Div().
 		Class("vi-overview-entry").
-		Text("test").
+		Class(StyleFromBool("vi-overview-entry-with-columns", e.IWithColumns)).
 		Body(
 			NewMediaObject().
 				AsDt().
 				SVGIcon(e.ISVGIcon).
 				Text(e.ITitle),
-			app.Dd().Body(e.IContent),
+			app.Dd().
+				Body(e.IContent...),
 		)
 }
