@@ -1763,7 +1763,7 @@ figure.vi-box {
 **
 */
 :root {
-  --media_object_gap_small: 3px;
+  --media_object_gap_small: 6px;
   --media_object_gap_normal: 6px;
   --media_object_gap_large: 18px;
   --media_object_gap_xlarge: 24px;
@@ -2893,7 +2893,7 @@ div[data-vi="svg"] {
   --overview_padding: 5px 12px;
   --overview_text_size: 13px;
   --overview_border: 1px solid var(--line_color);
-  --overview_content_gap: 6px;
+  --overview_content_gap: 9px;
 }
 
 .vi-overview {
