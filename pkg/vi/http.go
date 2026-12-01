@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 
@@ -183,4 +184,16 @@ func (c httpClient) Do(req *http.Request, out interface{}) error {
 			Wrap(err)
 	}
 	return nil
+}
+
+// HTTPStatus returns the error's HTTP code and standard status text, such as
+// "404 Not Found". It reads the error's "code" tag, defaulting to
+// "500 Internal Server Error" if the tag is absent or is not an int.
+// For unrecognized codes, the status text is empty, leaving a trailing space.
+func HTTPStatus(err error) string {
+	code, ok := errors.Tag(err, "code").(int)
+	if !ok {
+		code = http.StatusInternalServerError
+	}
+	return fmt.Sprintf("%d %s", code, http.StatusText(code))
 }
