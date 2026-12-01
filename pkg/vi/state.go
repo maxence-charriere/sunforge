@@ -75,6 +75,10 @@ type State[T any] struct {
 	// this status (for example, the type or phase of an update).
 	StatusLabel string `json:",omitempty"`
 
+	// Read reports whether the user has read the state.
+	// It is intended for user-facing content such as notifications.
+	Read bool `json:",omitempty"`
+
 	// Err contains an error associated with the state, if any.
 	Err error `json:"-"`
 }
