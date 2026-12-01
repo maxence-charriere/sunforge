@@ -10,6 +10,9 @@ var (
 	TextSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M21,6V8H3V6H21M3,18H12V16H3V18M3,13H21V11H3V13Z" />
 	</svg>`
+	TextShortSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M4,9H20V11H4V9M4,13H14V15H4V13Z" />
+	</svg>`
 	InformationSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
 	</svg>`
@@ -424,6 +427,12 @@ var (
 	PenBoxSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M19,19V5H5V19H19M19,3A2,2 0 0,1 21,5V19C21,20.11 20.1,21 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M16.7,9.35L15.7,10.35L13.65,8.3L14.65,7.3C14.86,7.08 15.21,7.08 15.42,7.3L16.7,8.58C16.92,8.79 16.92,9.14 16.7,9.35M7,14.94L13.06,8.88L15.12,10.94L9.06,17H7V14.94Z" />
 	</svg>`
+	FormatTitleSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M5,4V7H10.5V19H13.5V7H19V4H5Z" />
+	</svg>`
+	RestoreSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z" />
+	</svg>`
 )
 
 const (
@@ -706,6 +715,11 @@ var (
 		{"mythic+", KeySVG},
 		{"delves", CompasSVG},
 		{"preview", FileEyeSVG},
+		{"title", FormatTitleSVG},
+		{"summary", TextShortSVG},
+		{"restore", RestoreSVG},
+		{"restart", RestoreSVG},
+		{"reset", RestoreSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
