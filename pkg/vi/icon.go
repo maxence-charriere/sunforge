@@ -439,6 +439,15 @@ var (
 	TargetSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M11,2V4.07C7.38,4.53 4.53,7.38 4.07,11H2V13H4.07C4.53,16.62 7.38,19.47 11,19.93V22H13V19.93C16.62,19.47 19.47,16.62 19.93,13H22V11H19.93C19.47,7.38 16.62,4.53 13,4.07V2M11,6.08V8H13V6.09C15.5,6.5 17.5,8.5 17.92,11H16V13H17.91C17.5,15.5 15.5,17.5 13,17.92V16H11V17.91C8.5,17.5 6.5,15.5 6.08,13H8V11H6.09C6.5,8.5 8.5,6.5 11,6.08M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11Z" />
 	</svg>`
+	OrbitSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M8.11,1.75C9.3,1.25 10.62,1 12,1C18.08,1 23,5.92 23,12C23,18.08 18.08,23 12,23C5.92,23 1,18.08 1,12C1,10.62 1.25,9.3 1.72,8.08C2.24,8.61 2.83,8.96 3.45,9.18C3.16,10.07 3,11 3,12A9,9 0 0,0 12,21A9,9 0 0,0 21,12A9,9 0 0,0 12,3C11,3 10.07,3.16 9.18,3.45C8.96,2.83 8.61,2.24 8.11,1.75M4.93,2.93C6.03,2.93 6.93,3.82 6.93,4.93A2,2 0 0,1 4.93,6.93C3.82,6.93 2.93,6.03 2.93,4.93C2.93,3.82 3.82,2.93 4.93,2.93M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7Z" />
+	</svg>`
+	BagPersonalSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M16,5V4A2,2 0 0,0 14,2H10A2,2 0 0,0 8,4V5A4,4 0 0,0 4,9V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V9A4,4 0 0,0 16,5M10,4H14V5H10V4M12,9L14,11L12,13L10,11L12,9M18,16H9V18H8V16H6V15H18V16Z" />
+	</svg>`
+	CastleSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M2,13H4V15H6V13H8V15H10V13H12V15H14V10L17,7V1H19L23,3L19,5V7L22,10V22H11V19A2,2 0 0,0 9,17A2,2 0 0,0 7,19V22H2V13M18,10C17.45,10 17,10.54 17,11.2V13H19V11.2C19,10.54 18.55,10 18,10Z" />
+	</svg>`
 )
 
 const (
@@ -492,15 +501,15 @@ const (
 )
 
 type Icon struct {
-	key  string
-	code string
+	Key  string
+	Code string
 }
 
 func AddIcons(v ...Icon) {
 	for _, icon := range v {
 		icons = append(icons, Icon{
-			key:  strings.ToLower(icon.key),
-			code: icon.code,
+			Key:  strings.ToLower(icon.Key),
+			Code: icon.Code,
 		})
 	}
 }
@@ -508,8 +517,8 @@ func AddIcons(v ...Icon) {
 func SVGIconByTitle(v string) string {
 	initIconOnce.Do(func() {
 		sort.Slice(icons, func(a, b int) bool {
-			keyA := icons[a].key
-			keyB := icons[b].key
+			keyA := icons[a].Key
+			keyB := icons[b].Key
 
 			if len(keyA) == len(keyB) {
 				return strings.Compare(keyA, keyB) < 0
@@ -523,8 +532,8 @@ func SVGIconByTitle(v string) string {
 		return TwitterSVG
 	}
 	for _, icon := range icons {
-		if strings.Contains(v, icon.key) && v != "x" {
-			return icon.code
+		if strings.Contains(v, icon.Key) && v != "x" {
+			return icon.Code
 		}
 	}
 	return TextSVG
@@ -688,6 +697,8 @@ var (
 		{"conversation", ChatSVG},
 		{"skip", SkipForwardSVG},
 		{"home", HomeSVG},
+		{"house", HomeSVG},
+		{"housing", HomeSVG},
 		{"neighborhood", HomeGroupSVG},
 		{"robot", RobotSVG},
 		{"trophy", TrophySVG},
@@ -699,6 +710,7 @@ var (
 		{"share", ShareSVG},
 		{"social media", ShareSVG},
 		{"cookie", CookieSVG},
+		{"world", EarthSVG},
 		{"public", EarthSVG},
 		{"public character profiles", AccountSearchSVG},
 		{"third-party", OpenInNewSVG},
@@ -730,6 +742,11 @@ var (
 		{"check all", CheckAllSVG},
 		{"target", TargetSVG},
 		{"prey", TargetSVG},
+		{"bagpack", BagPersonalSVG},
+		{"item", BagPersonalSVG},
+		{"omnium folio", OrbitSVG},
+		{"castle", CastleSVG},
+		{"dungeon", CastleSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
