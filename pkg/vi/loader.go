@@ -144,6 +144,10 @@ func (l *loader) scroll(ctx app.Context, e app.Event) {
 }
 
 func (l *loader) reload(ctx app.Context, e app.Event) {
+	if l.IErr == nil {
+		return
+	}
+
 	l.reloading = true
 	ctx.Defer(func(ctx app.Context) {
 		ctx.Reload()

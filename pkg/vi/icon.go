@@ -181,6 +181,9 @@ var (
 	SwordCrossSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M6.2,2.44L18.1,14.34L20.22,12.22L21.63,13.63L19.16,16.1L22.34,19.28C22.73,19.67 22.73,20.3 22.34,20.69L21.63,21.4C21.24,21.79 20.61,21.79 20.22,21.4L17,18.23L14.56,20.7L13.15,19.29L15.27,17.17L3.37,5.27V2.44H6.2M15.89,10L20.63,5.26V2.44H17.8L13.06,7.18L15.89,10M10.94,15L8.11,12.13L5.9,14.34L3.78,12.22L2.37,13.63L4.84,16.1L1.66,19.29C1.27,19.68 1.27,20.31 1.66,20.7L2.37,21.41C2.76,21.8 3.39,21.8 3.78,21.41L7,18.23L9.44,20.7L10.85,19.29L8.73,17.17L10.94,15Z" />
 	</svg>`
+	FencingSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M4.5 17.42L5.58 18.5L3.28 20.78C3 21.07 2.5 21.07 2.22 20.78S1.93 20 2.22 19.72L4.5 17.42M18.29 5.42L18.29 4L12 10.29L5.71 4L5.71 5.42L11.29 11L7.5 14.81C6.32 13.97 4.68 14.07 3.63 15.12L7.88 19.37C8.93 18.32 9.03 16.68 8.2 15.5L18.29 5.42M21.78 19.72L19.5 17.42L18.42 18.5L20.72 20.78C21 21.07 21.5 21.07 21.78 20.78S22.07 20 21.78 19.72M16.5 14.81L13.42 11.71L12.71 12.42L15.81 15.5C14.97 16.68 15.07 18.32 16.12 19.37L20.37 15.12C19.32 14.07 17.68 13.97 16.5 14.81Z" />
+	</svg>`
 	AccountSVG = `<svg $id $class $help viewBox="0 0 24 24">
     	<path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
 	</svg>`
@@ -210,6 +213,9 @@ var (
 	</svg>`
 	BellBadgeSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M21 6.5C21 8.43 19.43 10 17.5 10S14 8.43 14 6.5 15.57 3 17.5 3 21 4.57 21 6.5M19 11.79C18.5 11.92 18 12 17.5 12C14.47 12 12 9.53 12 6.5C12 5.03 12.58 3.7 13.5 2.71C13.15 2.28 12.61 2 12 2C10.9 2 10 2.9 10 4V4.29C7.03 5.17 5 7.9 5 11V17L3 19V20H21V19L19 17V11.79M12 23C13.11 23 14 22.11 14 21H10C10 22.11 10.9 23 12 23Z" />
+	</svg>`
+	BellCheck = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M17.75 21.16L15 18.16L16.16 17L17.75 18.59L21.34 15L22.5 16.41L17.75 21.16M3 20V19L5 17V11C5 7.9 7.03 5.18 10 4.29V4C10 2.9 10.9 2 12 2C13.11 2 14 2.9 14 4V4.29C16.97 5.18 19 7.9 19 11V12.08L18 12C14.69 12 12 14.69 12 18C12 18.7 12.12 19.37 12.34 20H3M12 23C10.9 23 10 22.11 10 21H12.8C13.04 21.41 13.33 21.79 13.65 22.13C13.29 22.66 12.69 23 12 23Z" />
 	</svg>`
 	CloseSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
@@ -346,6 +352,9 @@ var (
 	SkipForwardSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M4,5V19L11,12M18,5V19H20V5M11,5V19L18,12" />
 	</svg>`
+	FlagSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M6,3A1,1 0 0,1 7,4V4.88C8.06,4.44 9.5,4 11,4C14,4 14,6 16,6C19,6 20,4 20,4V12C20,12 19,14 16,14C13,14 13,12 11,12C8,12 7,14 7,14V21H5V4A1,1 0 0,1 6,3Z" />
+	</svg>`
 	FlagCheckeredSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M14.4,6H20V16H13L12.6,14H7V21H5V4H14L14.4,6M14,14H16V12H18V10H16V8H14V10L13,8V6H11V8H9V6H7V8H9V10H7V12H9V10H11V12H13V10L14,12V14M11,10V8H13V10H11M14,10H16V12H14V10Z" />
 	</svg>`
@@ -447,6 +456,12 @@ var (
 	</svg>`
 	CastleSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M2,13H4V15H6V13H8V15H10V13H12V15H14V10L17,7V1H19L23,3L19,5V7L22,10V22H11V19A2,2 0 0,0 9,17A2,2 0 0,0 7,19V22H2V13M18,10C17.45,10 17,10.54 17,11.2V13H19V11.2C19,10.54 18.55,10 18,10Z" />
+	</svg>`
+	RunFastSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M16.5,5.5A2,2 0 0,0 18.5,3.5A2,2 0 0,0 16.5,1.5A2,2 0 0,0 14.5,3.5A2,2 0 0,0 16.5,5.5M12.9,19.4L13.9,15L16,17V23H18V15.5L15.9,13.5L16.5,10.5C17.89,12.09 19.89,13 22,13V11C20.24,11.03 18.6,10.11 17.7,8.6L16.7,7C16.34,6.4 15.7,6 15,6C14.7,6 14.5,6.1 14.2,6.1L9,8.3V13H11V9.6L12.8,8.9L11.2,17L6.3,16L5.9,18L12.9,19.4M4,9A1,1 0 0,1 3,8A1,1 0 0,1 4,7H7V9H4M5,5A1,1 0 0,1 4,4A1,1 0 0,1 5,3H10V5H5M3,13A1,1 0 0,1 2,12A1,1 0 0,1 3,11H7V13H3Z" />
+	</svg>`
+	ShuffleSVG = `<svg id $class $help  viewBox="0 0 24 24">
+		<path fill="currentColor" d="M17,3L22.25,7.5L17,12L22.25,16.5L17,21V18H14.26L11.44,15.18L13.56,13.06L15.5,15H17V12L17,9H15.5L6.5,18H2V15H5.26L14.26,6H17V3M2,6H6.5L9.32,8.82L7.2,10.94L5.26,9H2V6Z" />
 	</svg>`
 )
 
@@ -623,6 +638,10 @@ var (
 		{"watch", VidedoSVG},
 		{"video", VidedoSVG},
 		{"add", PlusSVG},
+		{"random", ShuffleSVG},
+		{"shuffle", ShuffleSVG},
+		{"2v2", FencingSVG},
+		{"3v3", SwordCrossSVG},
 		{"pvp", SwordCrossSVG},
 		{"pve", ShieldCrownSVG},
 		{"user", AccountSVG},
@@ -731,7 +750,11 @@ var (
 		{"news", ScriptSVG},
 		{"published", ClockSVG},
 		{"mythic+", KeySVG},
-		{"delves", CompasSVG},
+		{"m+", KeySVG},
+		{"delve", CompasSVG},
+		{"rbg", FlagSVG},
+		{"rated battleground", FlagSVG},
+		{"blitz", RunFastSVG},
 		{"preview", FileEyeSVG},
 		{"title", FormatTitleSVG},
 		{"summary", TextShortSVG},
@@ -747,6 +770,7 @@ var (
 		{"omnium folio", OrbitSVG},
 		{"castle", CastleSVG},
 		{"dungeon", CastleSVG},
+		{"enable notification", BellCheck},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
