@@ -1542,6 +1542,8 @@ figure.vi-box {
 */
 :root {
   --markdown_gap: var(--box_gap);
+  --markdown_blockquote_color: var(--text_color);
+  --markdown_blockquote_border: 1px solid var(--line_color);
 }
 
 .vi-markdown {
@@ -1577,7 +1579,8 @@ figure.vi-box {
 .vi-markdown blockquote {
   margin: 0;
   padding: 12px 0 12px 24px;
-  border-left: 1px solid var(--accent_color);
+  color: var(--markdown_blockquote_color);
+  border-left: var(--markdown_blockquote_border);
 }
 
 .vi-markdown blockquote>p:first-child {
