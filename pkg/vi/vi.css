@@ -21,7 +21,7 @@
   --h1: 50px;
   --h2: 24px;
   --h3: 15px;
-  --h4: 14px;
+  --h4: 13px;
 
 
   /*
@@ -1562,6 +1562,14 @@ figure.vi-box {
 
 .vi-markdown h3 {
   margin: 36px 0 0;
+}
+
+.vi-markdown h3:first-child {
+  margin: 6px 0 0;
+}
+
+.vi-markdown h4 {
+  margin: 12px 0 0;
 }
 
 .vi-markdown a {

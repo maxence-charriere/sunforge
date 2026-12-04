@@ -460,8 +460,14 @@ var (
 	RunFastSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M16.5,5.5A2,2 0 0,0 18.5,3.5A2,2 0 0,0 16.5,1.5A2,2 0 0,0 14.5,3.5A2,2 0 0,0 16.5,5.5M12.9,19.4L13.9,15L16,17V23H18V15.5L15.9,13.5L16.5,10.5C17.89,12.09 19.89,13 22,13V11C20.24,11.03 18.6,10.11 17.7,8.6L16.7,7C16.34,6.4 15.7,6 15,6C14.7,6 14.5,6.1 14.2,6.1L9,8.3V13H11V9.6L12.8,8.9L11.2,17L6.3,16L5.9,18L12.9,19.4M4,9A1,1 0 0,1 3,8A1,1 0 0,1 4,7H7V9H4M5,5A1,1 0 0,1 4,4A1,1 0 0,1 5,3H10V5H5M3,13A1,1 0 0,1 2,12A1,1 0 0,1 3,11H7V13H3Z" />
 	</svg>`
-	ShuffleSVG = `<svg id $class $help  viewBox="0 0 24 24">
+	ShuffleSVG = `<svg $id $class $help  viewBox="0 0 24 24">
 		<path fill="currentColor" d="M17,3L22.25,7.5L17,12L22.25,16.5L17,21V18H14.26L11.44,15.18L13.56,13.06L15.5,15H17V12L17,9H15.5L6.5,18H2V15H5.26L14.26,6H17V3M2,6H6.5L9.32,8.82L7.2,10.94L5.26,9H2V6Z" />
+	</svg>`
+	SkullSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M12,2A9,9 0 0,0 3,11C3,14.03 4.53,16.82 7,18.47V22H9V19H11V22H13V19H15V22H17V18.46C19.47,16.81 21,14 21,11A9,9 0 0,0 12,2M8,11A2,2 0 0,1 10,13A2,2 0 0,1 8,15A2,2 0 0,1 6,13A2,2 0 0,1 8,11M16,11A2,2 0 0,1 18,13A2,2 0 0,1 16,15A2,2 0 0,1 14,13A2,2 0 0,1 16,11M12,14L13.5,17H10.5L12,14Z" />
+	</svg>`
+	BugSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M14,12H10V10H14M14,16H10V14H14M20,8H17.19C16.74,7.22 16.12,6.55 15.37,6.04L17,4.41L15.59,3L13.42,5.17C12.96,5.06 12.5,5 12,5C11.5,5 11.04,5.06 10.59,5.17L8.41,3L7,4.41L8.62,6.04C7.88,6.55 7.26,7.22 6.81,8H4V10H6.09C6.04,10.33 6,10.66 6,11V12H4V14H6V15C6,15.34 6.04,15.67 6.09,16H4V18H6.81C7.85,19.79 9.78,21 12,21C14.22,21 16.15,19.79 17.19,18H20V16H17.91C17.96,15.67 18,15.34 18,15V14H20V12H18V11C18,10.66 17.96,10.33 17.91,10H20V8Z" />
 	</svg>`
 )
 
@@ -579,6 +585,7 @@ var (
 		{"article format", FileDocumentEditSVG},
 		{"build", HammerSVG},
 		{"dev", HammerSVG},
+		{"profession", HammerSVG},
 		{"image", ImageSVG},
 		{"picture", ImageSVG},
 		{"banner", ImageSVG},
@@ -669,6 +676,7 @@ var (
 		{"decline", CloseSVG},
 		{"tune", TuneSVG},
 		{"tuning", TuneSVG},
+		{"calibration", TuneSVG},
 		{"manage personal data", TuneSVG},
 		{"how information is used", TuneSVG},
 		{"hotfix", WrenchCheckSVG},
@@ -771,6 +779,8 @@ var (
 		{"castle", CastleSVG},
 		{"dungeon", CastleSVG},
 		{"enable notification", BellCheck},
+		{"lairs", SkullSVG},
+		{"issue", BugSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
