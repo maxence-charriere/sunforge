@@ -19,7 +19,7 @@ type Magister interface {
 }
 
 // NewScribe returns a Magister for source analysis and writing, backed by
-// GPT-6.2 Sol with medium reasoning effort. Supply editorial instructions in
+// GPT-6.2 Sol with low reasoning effort. Supply editorial instructions in
 // the prompt passed to Ask or Askf.
 // Output is capped at 32,768 tokens, including reasoning tokens.
 // The caller's context controls request deadlines.
@@ -28,6 +28,6 @@ func NewScribe(client openai.Client) Magister {
 		Client:          client,
 		Model:           string(shared.ChatModelGPT6_2Sol),
 		MaxToken:        32768,
-		ReasoningEffort: openai.ReasoningEffortMedium,
+		ReasoningEffort: openai.ReasoningEffortLow,
 	}
 }
