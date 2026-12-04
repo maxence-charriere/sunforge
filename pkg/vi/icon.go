@@ -337,6 +337,9 @@ var (
 	ChatSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M12,3C17.5,3 22,6.58 22,11C22,15.42 17.5,19 12,19C10.76,19 9.57,18.82 8.47,18.5C5.55,21 2,21 2,21C4.33,18.67 4.7,17.1 4.75,16.5C3.05,15.07 2,13.13 2,11C2,6.58 6.5,3 12,3Z" />
 	</svg>`
+	ChatAlertSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M9 22C8.4 22 8 21.6 8 21V18H4C2.9 18 2 17.1 2 16V4C2 2.9 2.9 2 4 2H20C21.1 2 22 2.9 22 4V16C22 17.1 21.1 18 20 18H13.9L10.2 21.7C10 21.9 9.8 22 9.5 22H9M13 11V5H11V11M13 15V13H11V15H13Z" />
+	</svg>`
 	MenuUpSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M7,15L12,10L17,15H7Z" />
 	</svg>`
@@ -474,6 +477,9 @@ var (
 	</svg>`
 	MessageAlertSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M13 11H11V5H13M13 15H11V13H13M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" />
+	</svg>`
+	BookOpenSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M19 2L14 6.5V17.5L19 13V2M6.5 5C4.55 5 2.45 5.4 1 6.5V21.16C1 21.41 1.25 21.66 1.5 21.66C1.6 21.66 1.65 21.59 1.75 21.59C3.1 20.94 5.05 20.5 6.5 20.5C8.45 20.5 10.55 20.9 12 22C13.35 21.15 15.8 20.5 17.5 20.5C19.15 20.5 20.85 20.81 22.25 21.56C22.35 21.61 22.4 21.59 22.5 21.59C22.75 21.59 23 21.34 23 21.09V6.5C22.4 6.05 21.75 5.75 21 5.5V19C19.9 18.65 18.7 18.5 17.5 18.5C15.8 18.5 13.35 19.15 12 20V6.5C10.55 5.4 8.45 5 6.5 5Z" />
 	</svg>`
 )
 
@@ -727,6 +733,7 @@ var (
 		{"flex", ArmFlexSVG},
 		{"muscle", ArmFlexSVG},
 		{"chat", ChatSVG},
+		{"quest", ChatAlertSVG},
 		{"conversation", ChatSVG},
 		{"skip", SkipForwardSVG},
 		{"home", HomeSVG},
@@ -789,6 +796,7 @@ var (
 		{"issue", BugSVG},
 		{"message", MessageSVG},
 		{"feedback", MessageAlertSVG},
+		{"lorewalking", BookOpenSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
