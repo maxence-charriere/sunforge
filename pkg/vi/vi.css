@@ -38,7 +38,9 @@
   --background: var(--background-color);
   --popup-background: linear-gradient(var(--background-color),
       rgba(0, 0, 0, 0.8));
-
+  --background_gradient: linear-gradient(to bottom,
+      oklch(from currentColor calc(l + 0.06) c h),
+      currentColor);
   --shadow: 1px 1px 0 rgb(0 0 0 / 60%);
   --title_shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
   --drop_shadow: drop-shadow(var(--shadow));
