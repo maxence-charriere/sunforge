@@ -183,6 +183,13 @@ ol {
   margin: 0;
 }
 
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+
 :root {
   --table_padding: 9px;
 }
