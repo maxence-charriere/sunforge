@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"time"
+	"unicode"
 )
 
 func TimeSince(t time.Time) string {
@@ -59,16 +60,28 @@ func IfTrue[T any](b bool, v T) T {
 }
 
 // Pluralize returns v unchanged when count is 1 or v is empty. Otherwise, it
-// lowercases v and applies English pluralization rules, including a limited set
-// of irregular and invariant nouns. It expects v to be a singular noun and does
-// not handle all English exceptions.
+// applies English pluralization rules while preserving capitalization, including
+// a limited set of irregular and invariant nouns. For mixed-case input, letters
+// retain the case at the corresponding position in v; additional letters use the
+// case of its last character. It expects v to be a singular noun and does not
+// handle all English exceptions.
 func Pluralize(v string, count int) string {
 	if count == 1 || v == "" {
 		return v
 	}
 
-	v = strings.ToLower(v)
+	original := []rune(v)
+	plural := []rune(pluralize(strings.ToLower(v)))
+	for i, r := range plural {
+		source := original[min(i, len(original)-1)]
+		if unicode.IsUpper(source) || unicode.IsTitle(source) {
+			plural[i] = unicode.ToUpper(r)
+		}
+	}
+	return string(plural)
+}
 
+func pluralize(v string) string {
 	// Invariant
 	switch v {
 	case "sheep",
