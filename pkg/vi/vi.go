@@ -53,6 +53,15 @@ func Slugify(s string) string {
 	return strings.ReplaceAll(s, "\n", "_")
 }
 
+// SlugifyForFile applies [Slugify] to s and removes ASCII apostrophes (').
+// It lowercases the string, replaces spaces with hyphens, and replaces newlines
+// with underscores. It does not remove path separators or other characters that
+// may be invalid in file names.
+func SlugifyForFile(s string) string {
+	s = Slugify(s)
+	return strings.ReplaceAll(s, "'", "")
+}
+
 // Unslugify reverses the transformations applied by Slugify and restores
 // a human-readable title. It replaces certain patterns and symbols back
 // to spaces or newlines, capitalizes words according to U.S. English title

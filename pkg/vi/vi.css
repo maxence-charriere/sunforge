@@ -2908,6 +2908,8 @@ div[data-vi="svg"] {
 }
 
 .vi-overview {
+  --body_font_size: var(--overview_text_size);
+
   margin: 0;
   padding: 0;
   display: grid;

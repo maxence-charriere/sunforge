@@ -671,6 +671,7 @@ var (
 		{"pve", ShieldCrownSVG},
 		{"user", AccountSVG},
 		{"author", AccountSVG},
+		{"character", AccountSVG},
 		{"accounts", AccountGroupSVG},
 		{"users", AccountGroupSVG},
 		{"sign-in providers", AccountGroupSVG},
