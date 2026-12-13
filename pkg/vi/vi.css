@@ -1235,7 +1235,7 @@ button {
 :root {
   --tiles_item_base_width: 448px;
   --tiles_item_small_width: 336px;
-  --tiles_item_large_width: 960px;
+  --tiles_item_large_width: 720px;
   --tiles_item_min_height: 180px;
   --tiles_gap: 12px;
 }
