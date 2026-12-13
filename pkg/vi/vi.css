@@ -649,7 +649,8 @@ button {
   min-height: 100%;
 }
 
-.vi-crucible-content>main>section {
+.vi-crucible-content>main>section,
+.vi-crucible-content>main>.section {
   padding: var(--crucible_content_section_padding) 0 0;
 }
 
