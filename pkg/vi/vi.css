@@ -32,7 +32,7 @@
   --dim_color: dimgrey;
   --error_color: #f06372;
   --valid_color: lime;
-  --line_color: #202122;
+  --line_color: #1e1f20;
 
   --background-color: #08090a;
   --background: var(--background-color);
@@ -1358,7 +1358,7 @@ button {
   --box_padding: var(--box_padding_h) var(--box_padding_w);
   --box_background: #0f1011;
   --box_background_hover: #141516;
-  --box_border_color: #1b1c1d;
+  --box_border_color: var(--line_color);
   --box_border: 1px solid var(--box_border_color);
   --box_border_radius: 30px;
   --box_content_border_radius: 30px;
