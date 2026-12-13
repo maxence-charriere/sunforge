@@ -349,7 +349,7 @@ button {
   --crucible_pane_display: none;
   --crucible_pane_justify_self: stretch;
   --crucible_pane_zindex: auto;
-  --crucible_pane_padding: 12vh 0 var(--crucible_content_padding_h);
+  --crucible_pane_padding: 10vh 0 var(--crucible_content_padding_h);
 
   --crucible_content_width: 1fr;
   --crucible_content_columns: 1 / span 1;
@@ -1234,7 +1234,7 @@ button {
 */
 :root {
   --tiles_item_base_width: 448px;
-  --tiles_item_small_width: 336px;
+  --tiles_item_small_width: 348px;
   --tiles_item_large_width: 750px;
   --tiles_item_min_height: 180px;
   --tiles_gap: 12px;
