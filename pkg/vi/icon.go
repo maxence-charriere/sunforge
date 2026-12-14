@@ -223,6 +223,9 @@ var (
 	TuneSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z" />
 	</svg>`
+	TuneVerticalSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M7 3H5V9H7V3M19 3H17V13H19V3M3 13H5V21H7V13H9V11H3V13M15 7H13V3H11V7H9V9H15V7M11 21H13V11H11V21M15 15V17H17V21H19V17H21V15H15Z" />
+	</svg>`
 	WrenchSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z" />
 	</svg>`
@@ -511,8 +514,11 @@ var (
 	RulerSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M1.39,18.36L3.16,16.6L4.58,18L5.64,16.95L4.22,15.54L5.64,14.12L8.11,16.6L9.17,15.54L6.7,13.06L8.11,11.65L9.53,13.06L10.59,12L9.17,10.59L10.59,9.17L13.06,11.65L14.12,10.59L11.65,8.11L13.06,6.7L14.47,8.11L15.54,7.05L14.12,5.64L15.54,4.22L18,6.7L19.07,5.64L16.6,3.16L18.36,1.39L22.61,5.64L5.64,22.61L1.39,18.36Z" />
 	</svg>`
-	CreationSVG = `<svg $id $class $help  viewBox="0 0 24 24">
+	CreationSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74" />
+	</svg>`
+	MedalSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M20,2H4V4L9.81,8.36C6.14,9.57 4.14,13.53 5.35,17.2C6.56,20.87 10.5,22.87 14.19,21.66C17.86,20.45 19.86,16.5 18.65,12.82C17.95,10.71 16.3,9.05 14.19,8.36L20,4V2M14.94,19.5L12,17.78L9.06,19.5L9.84,16.17L7.25,13.93L10.66,13.64L12,10.5L13.34,13.64L16.75,13.93L14.16,16.17L14.94,19.5Z" />
 	</svg>`
 )
 
@@ -840,6 +846,7 @@ var (
 		{"lightning", LightningBoltSVG},
 		{"power", LightningBoltSVG},
 		{"effect", CreationSVG},
+		{"medal", MedalSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
