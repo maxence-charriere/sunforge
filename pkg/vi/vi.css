@@ -2922,6 +2922,7 @@ div[data-vi="svg"] {
   --overview_padding: 5px 12px;
   --overview_text_size: 13px;
   --overview_border: 1px solid var(--line_color);
+  --overview_gap: 24px;
   --overview_content_gap: 9px;
 }
 
@@ -2943,6 +2944,7 @@ div[data-vi="svg"] {
   box-sizing: border-box;
   border-bottom: var(--overview_border);
   padding: var(--overview_padding);
+  gap: var(--overview_gap);
 }
 
 .vi-overview-entry:first-of-type {
