@@ -48,7 +48,6 @@ type MediaObject interface {
 	Relf(format string, v ...any) MediaObject
 	Alt(v string) MediaObject
 	Altf(format string, v ...any) MediaObject
-	Lazy(v bool) MediaObject
 	Order(v int) MediaObject
 	Text(v string) MediaObject
 	Textf(format string, v ...any) MediaObject
@@ -85,7 +84,6 @@ type mediaObject struct {
 	IHref                    string
 	IRel                     string
 	IAlt                     string
-	ILazy                    bool
 	IOrder                   int
 	IContent                 []app.UI
 	IOnClick                 app.EventHandler
@@ -219,13 +217,10 @@ func (o *mediaObject) SVGIcon(v string) MediaObject {
 }
 
 func (o *mediaObject) Image(v string) MediaObject {
-	img := app.Img().
+	o.IMedia = app.Img().
 		Alt(o.IAlt).
+		Loading("lazy").
 		Src(v)
-	if o.ILazy {
-		img = img.Loading("lazy")
-	}
-	o.IMedia = img
 	return o
 }
 
@@ -250,14 +245,6 @@ func (o *mediaObject) Alt(v string) MediaObject {
 
 func (o *mediaObject) Altf(format string, v ...any) MediaObject {
 	return o.Alt(fmt.Sprintf(format, v...))
-}
-
-func (o *mediaObject) Lazy(v bool) MediaObject {
-	o.ILazy = v
-	if img, ok := o.IMedia.(app.HTMLImg); ok && o.ILazy {
-		o.IMedia = img.Loading("lazy")
-	}
-	return o
 }
 
 func (o *mediaObject) Help(v string) MediaObject {
