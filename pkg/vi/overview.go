@@ -68,6 +68,7 @@ func (o *overview) Render() app.UI {
 type OverviewEntry interface {
 	app.Composer
 
+	Class(v ...string) OverviewEntry
 	WithColumns() OverviewEntry
 	SVGIcon(v string) OverviewEntry
 	Title(v string) OverviewEntry
@@ -86,10 +87,16 @@ func NewOverviewEntry() OverviewEntry {
 type overviewEntry struct {
 	app.Compo
 
+	IClass       string
 	IWithColumns bool
 	ISVGIcon     string
 	ITitle       string
 	IContent     []app.UI
+}
+
+func (e *overviewEntry) Class(v ...string) OverviewEntry {
+	e.IClass = app.AppendClass(e.IClass, v...)
+	return e
 }
 
 func (e *overviewEntry) WithColumns() OverviewEntry {
@@ -140,6 +147,7 @@ func (e *overviewEntry) Render() app.UI {
 	return app.Div().
 		Class("vi-overview-entry").
 		Class(StyleFromBool("vi-overview-entry-with-columns", e.IWithColumns)).
+		Class(e.IClass).
 		Body(
 			NewMediaObject().
 				AsDt().
