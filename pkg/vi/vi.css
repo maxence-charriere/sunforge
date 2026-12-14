@@ -124,6 +124,7 @@ h4,
   font-weight: var(--titles_font_weight);
   text-transform: uppercase;
   text-shadow: var(--title_shadow);
+  text-wrap: balance;
 }
 
 h1,
@@ -392,6 +393,9 @@ button {
   --crucible_pop_display: none;
   --crucible_pop_transition: transform 100ms linear;
   --crucible_pop_gap: 6px;
+  --crucible_pop_item_width: 380px;
+  --crucible_pop_item_fullscreen_width: var(--crucible_pane_width);
+  --crucible_pop_item_shrink: 0;
 
   --crucible_notifications_badge_size: 12px;
   --crucible_notifications_display: none;
@@ -697,6 +701,8 @@ button {
 .vi-crucible-pop-fullscreen {
   --crucible_overlay_display: block;
   --crucible_pop_transition: none;
+  --crucible_pop_item_shrink: 1;
+  --crucible_pop_item_width: var(--crucible_pop_item_fullscreen_width);
 }
 
 .vi-crucible-pop-fullscreen .vi-crucible-pop {
@@ -713,8 +719,8 @@ button {
 
 .vi-crucible-pop>* {
   flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: var(--crucible_pane_width);
+  flex-shrink: var(--crucible_pop_item_shrink);
+  flex-basis: var(--crucible_pop_item_width);
 }
 
 .vi-crucible-notifications {
@@ -2164,7 +2170,6 @@ div[data-vi="svg"] {
 
   box-sizing: border-box;
   text-align: center;
-  text-wrap: balance;
 }
 
 .vi-banner-content>div {
@@ -2517,26 +2522,29 @@ div[data-vi="svg"] {
 */
 :root {
   --infobar_thickness: 9px;
-  --infobar_border: var(--line_color) solid 1px;
   --infobar_radius: 30px;
   --infobar_border: 1px solid var(--line_color);
   --infobar_gap: 3px;
-  --infobar_padding: var(--infobar_gap) 0 0;
   --infobar_transition: transform 125ms ease-out;
   --infobar_original_translate: -100%;
 }
 
 .vi-infobar {
+  --background_gradient: linear-gradient(to right,
+      currentColor,
+      oklch(from currentColor calc(l + 0.06) c h));
+  ;
+
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: min-content min-content;
-  padding: var(--infobar_padding);
   margin: 0;
   gap: var(--infobar_gap);
   position: none;
 }
 
 .vi-infobar>div:first-child {
+  box-sizing: border-box;
   height: var(--infobar_thickness);
   width: 100%;
   border-radius: var(--infobar_radius);
@@ -2548,7 +2556,7 @@ div[data-vi="svg"] {
   height: 100%;
   width: 100%;
   border-radius: var(--infobar_radius);
-  background: currentColor;
+  background: var(--background_gradient);
   transition: var(--infobar_transition);
   transform: translateX(var(--infobar_original_translate));
 }
