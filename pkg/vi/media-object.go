@@ -11,6 +11,7 @@ import (
 type MediaObject interface {
 	app.Composer
 
+	As(v string) MediaObject
 	AsH1() MediaObject
 	AsH2() MediaObject
 	AsH3() MediaObject
@@ -90,39 +91,39 @@ type mediaObject struct {
 	IOnClick                 app.EventHandler
 }
 
-func (o *mediaObject) AsH1() MediaObject {
-	o.IRoot = "h1"
+func (o *mediaObject) As(v string) MediaObject {
+	if v != "" {
+		o.IRoot = v
+	}
 	return o
+}
+
+func (o *mediaObject) AsH1() MediaObject {
+	return o.As("h1")
 }
 
 func (o *mediaObject) AsH2() MediaObject {
-	o.IRoot = "h2"
-	return o
+	return o.As("h2")
 }
 
 func (o *mediaObject) AsH3() MediaObject {
-	o.IRoot = "h3"
-	return o
+	return o.As("h3")
 }
 
 func (o *mediaObject) AsHeader() MediaObject {
-	o.IRoot = "header"
-	return o
+	return o.As("header")
 }
 
 func (o *mediaObject) AsA() MediaObject {
-	o.IRoot = "a"
-	return o
+	return o.As("a")
 }
 
 func (o *mediaObject) AsDt() MediaObject {
-	o.IRoot = "dt"
-	return o
+	return o.As("dt")
 }
 
 func (o *mediaObject) AsLi() MediaObject {
-	o.IRoot = "li"
-	return o
+	return o.As("li")
 }
 
 func (o *mediaObject) InLi() MediaObject {
