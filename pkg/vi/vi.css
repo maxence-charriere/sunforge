@@ -297,6 +297,10 @@ button {
   text-align: center;
 }
 
+.indent {
+  white-space: pre-wrap;
+}
+
 .text-ellipsis {
   max-width: 100%;
   text-overflow: ellipsis;
