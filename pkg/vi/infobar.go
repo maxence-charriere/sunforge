@@ -10,7 +10,6 @@ import (
 type InfoBar interface {
 	app.Composer
 
-	WithBorder() InfoBar
 	ID(v string) InfoBar
 	Class(v ...string) InfoBar
 	Help(v string) InfoBar
@@ -27,21 +26,15 @@ func NewInfoBar() InfoBar {
 type infoBar struct {
 	app.Compo
 
-	IID         string
-	IClass      string
-	IHelp       string
-	IValue      float64
-	IMax        float64
-	IWithBorder bool
-	ITags       []app.UI
+	IID    string
+	IClass string
+	IHelp  string
+	IValue float64
+	IMax   float64
+	ITags  []app.UI
 
 	initOnce sync.Once
 	fill     bool
-}
-
-func (b *infoBar) WithBorder() InfoBar {
-	b.IWithBorder = true
-	return b
 }
 
 func (b *infoBar) ID(v string) InfoBar {
@@ -85,7 +78,6 @@ func (b *infoBar) Render() app.UI {
 			app.Div().
 				ID(b.IID).
 				Class("vi-infobar").
-				Class(StyleFromBool("vi-infobar-with-border", b.IWithBorder)).
 				Class(b.IClass).
 				Title(b.IHelp).
 				Body(

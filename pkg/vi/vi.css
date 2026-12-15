@@ -2559,10 +2559,6 @@ div[data-vi="svg"] {
   transform: translateX(var(--infobar_original_translate));
 }
 
-.vi-infobar.vi-infobar-with-border>div:first-child {
-  border: var(--infobar_border);
-}
-
 .vi-infobar>ul {
   justify-content: start;
 }
