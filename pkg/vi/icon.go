@@ -559,6 +559,12 @@ var (
 	TrinketSVG = `<svg $id $class $help viewBox="0 0 24 24">
     	<path fill="currentColor" fill-rule="evenodd" d="M12 1a4 4 0 0 1 4 4c0 1-.4 2-1 2.7l6 6.3-9 9-9-9 6-6.3A4 4 0 0 1 12 1Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 7-4 4 4 4 4-4Z"/>
 	</svg>`
+	LayersSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M12,16L19.36,10.27L21,9L12,2L3,9L4.63,10.27M12,18.54L4.62,12.81L3,14.07L12,21.07L21,14.07L19.37,12.8L12,18.54Z" />
+	</svg>`
+	LayersTripleSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M12 0L3 7L4.63 8.27L12 14L19.36 8.27L21 7L12 0M19.37 10.73L12 16.47L4.62 10.74L3 12L12 19L21 12L19.37 10.73M19.37 15.73L12 21.47L4.62 15.74L3 17L12 24L21 17L19.37 15.73Z" />
+	</svg>`
 )
 
 const (
