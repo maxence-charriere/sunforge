@@ -867,6 +867,7 @@ var (
 		{"privacy rights", FileCheckSVG},
 		{"use of the website", PlaylistCheckSVG},
 		{"news", ScriptSVG},
+		{"enchantment", ScriptSVG},
 		{"published", ClockSVG},
 		{"time", ClockSVG},
 		{"mythic+", KeySVG},
