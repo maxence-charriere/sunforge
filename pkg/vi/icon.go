@@ -765,7 +765,7 @@ var (
 		{"2v2", FencingSVG},
 		{"3v3", SwordCrossSVG},
 		{"pvp", SwordCrossSVG},
-		{"pve", ShieldCrownSVG},
+		{"pve", KeySVG},
 		{"user", AccountSVG},
 		{"author", AccountSVG},
 		{"character", AccountSVG},
