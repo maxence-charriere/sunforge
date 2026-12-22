@@ -263,6 +263,9 @@ func (c *crucible) Render() app.UI {
 								}),
 								NewMediaObject().
 									InLi().
+									AsA().
+									Class(StyleFromURLPath("accent", "/about")).
+									Href("/about").
 									SVGIcon(CopyrightSVG).
 									Textf("%v %s",
 										c.currentYear,

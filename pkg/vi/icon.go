@@ -586,6 +586,12 @@ var (
 	ContentCopySVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
 	</svg>`
+	DevicesSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M3 6H21V4H3C1.9 4 1 4.9 1 6V18C1 19.1 1.9 20 3 20H7V18H3V6M13 12H9V13.78C8.39 14.33 8 15.11 8 16C8 16.89 8.39 17.67 9 18.22V20H13V18.22C13.61 17.67 14 16.88 14 16S13.61 14.33 13 13.78V12M11 17.5C10.17 17.5 9.5 16.83 9.5 16S10.17 14.5 11 14.5 12.5 15.17 12.5 16 11.83 17.5 11 17.5M22 8H16C15.5 8 15 8.5 15 9V19C15 19.5 15.5 20 16 20H22C22.5 20 23 19.5 23 19V9C23 8.5 22.5 8 22 8M21 18H17V10H21V18Z" />
+	</svg>`
+	ServerSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M4,1H20A1,1 0 0,1 21,2V6A1,1 0 0,1 20,7H4A1,1 0 0,1 3,6V2A1,1 0 0,1 4,1M4,9H20A1,1 0 0,1 21,10V14A1,1 0 0,1 20,15H4A1,1 0 0,1 3,14V10A1,1 0 0,1 4,9M4,17H20A1,1 0 0,1 21,18V22A1,1 0 0,1 20,23H4A1,1 0 0,1 3,22V18A1,1 0 0,1 4,17M9,5H10V3H9V5M9,13H10V11H9V13M9,21H10V19H9V21M5,3V5H7V3H5M5,11V13H7V11H5M5,19V21H7V19H5Z" />
+	</svg>`
 )
 
 const (
@@ -719,6 +725,7 @@ var (
 		{"list", ListBulletedSVG},
 		{"gem", DiamondStoneSVG},
 		{"diamond", DiamondStoneSVG},
+		{"origin", LightbulbOnSVG},
 		{"tips", LightbulbOnSVG},
 		{"where", MapMarkerSVG},
 		{"location", MapMarkerSVG},
@@ -772,6 +779,7 @@ var (
 		{"user", AccountSVG},
 		{"author", AccountSVG},
 		{"character", AccountSVG},
+		{"independence", AccountSVG},
 		{"accounts", AccountGroupSVG},
 		{"users", AccountGroupSVG},
 		{"players", AccountGroupSVG},
@@ -932,6 +940,9 @@ var (
 		{"prismatic", RhombusSVG},
 		{"dna", DNASVG},
 		{"copy", ContentCopySVG},
+		{"devices", DevicesSVG},
+		{"frontend", DevicesSVG},
+		{"backend", ServerSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
