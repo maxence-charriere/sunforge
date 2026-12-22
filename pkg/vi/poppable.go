@@ -111,7 +111,14 @@ func (p *poppable) Render() app.UI {
 		OnMouseMove(p.onMouseHover).
 		OnMouseLeave(p.onMouseLeave).
 		OnClick(p.onClick).
-		Body(p.IContent)
+		Body(
+			p.IContent,
+			app.Raw(app.HTMLString(
+				app.Div().
+					Class("pre-render").
+					Body(p.IPop...),
+			)),
+		)
 }
 
 func (p *poppable) onMouseHover(ctx app.Context, e app.Event) {

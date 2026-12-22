@@ -339,6 +339,10 @@ button {
   font-size: var(--body_comment_size);
 }
 
+.pre-render {
+  display: none;
+}
+
 /*
 **
 ** Crucible
