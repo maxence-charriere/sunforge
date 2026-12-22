@@ -34,6 +34,8 @@ type Poppable interface {
 	// Sets the content that pops when hovering, clicking, or taping.
 	Pop(v ...app.UI) Poppable
 
+	PreRenderPop(v bool) Poppable
+
 	// Prevents pop when mouse hover.
 	WithoutHover() Poppable
 }
@@ -54,6 +56,7 @@ type poppable struct {
 	IContent      app.UI
 	IStyles       map[string]string
 	IPop          []app.UI
+	IPreRenderPop bool
 	IWithoutHover bool
 }
 
@@ -97,6 +100,11 @@ func (p *poppable) Pop(v ...app.UI) Poppable {
 	return p
 }
 
+func (p *poppable) PreRenderPop(v bool) Poppable {
+	p.IPreRenderPop = v
+	return p
+}
+
 func (p *poppable) WithoutHover() Poppable {
 	p.IWithoutHover = true
 	return p
@@ -113,11 +121,13 @@ func (p *poppable) Render() app.UI {
 		OnClick(p.onClick).
 		Body(
 			p.IContent,
-			app.Raw(app.HTMLString(
-				app.Div().
-					Class("pre-render").
-					Body(p.IPop...),
-			)),
+			app.If(p.IPreRenderPop, func() app.UI {
+				return app.Raw(app.HTMLString(
+					app.Div().
+						Class("pre-render").
+						Body(p.IPop...),
+				))
+			}),
 		)
 }
 
