@@ -832,7 +832,7 @@ var (
 		{"recommended", StarSVG},
 		{"stats", ChartBarSVG},
 		{"statistics", ChartBarSVG},
-		{"ratings", ChartLineSVG},
+		{"rating", ChartLineSVG},
 		{"male", GenderMaleSVG},
 		{"female", GenderFemaleSVG},
 		{"counter", CounterSVG},
