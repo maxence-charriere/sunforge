@@ -336,7 +336,7 @@ button {
 }
 
 .comment {
-  font-size: var(--body_comment_size);
+  font-size: var(--body_comment_size) !important;
 }
 
 .pre-render {
@@ -2921,7 +2921,7 @@ div[data-vi="svg"] {
 **
 */
 :root {
-  --overview_padding: 5px 12px;
+  --overview_padding: 5px 0;
   --overview_text_size: 13px;
   --overview_border: 1px solid var(--line_color);
   --overview_gap: 24px;
