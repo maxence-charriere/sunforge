@@ -100,6 +100,16 @@ func (l *loader) Expand() Loader {
 	return l
 }
 
+func (l *loader) OnMount(ctx app.Context) {
+	if !l.IExpand {
+		return
+	}
+
+	ctx.Defer(func(ctx app.Context) {
+		ScrollToTop(ctx)
+	})
+}
+
 func (l *loader) Render() app.UI {
 	description := l.IDescription
 	if l.IErr != nil {
