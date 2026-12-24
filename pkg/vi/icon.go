@@ -592,6 +592,9 @@ var (
 	ServerSVG = `<svg $id $class $help viewBox="0 0 24 24">
 		<path fill="currentColor" d="M4,1H20A1,1 0 0,1 21,2V6A1,1 0 0,1 20,7H4A1,1 0 0,1 3,6V2A1,1 0 0,1 4,1M4,9H20A1,1 0 0,1 21,10V14A1,1 0 0,1 20,15H4A1,1 0 0,1 3,14V10A1,1 0 0,1 4,9M4,17H20A1,1 0 0,1 21,18V22A1,1 0 0,1 20,23H4A1,1 0 0,1 3,22V18A1,1 0 0,1 4,17M9,5H10V3H9V5M9,13H10V11H9V13M9,21H10V19H9V21M5,3V5H7V3H5M5,11V13H7V11H5M5,19V21H7V19H5Z" />
 	</svg>`
+	ShapeSVG = `<svg $id $class $help viewBox="0 0 24 24">
+		<path fill="currentColor" d="M11,13.5V21.5H3V13.5H11M12,2L17.5,11H6.5L12,2M17.5,13C20,13 22,15 22,17.5C22,20 20,22 17.5,22C15,22 13,20 13,17.5C13,15 15,13 17.5,13Z" />
+	</svg>`
 )
 
 const (
@@ -943,6 +946,7 @@ var (
 		{"devices", DevicesSVG},
 		{"frontend", DevicesSVG},
 		{"backend", ServerSVG},
+		{"shape", ShapeSVG},
 
 		{"discord", DiscordSVG},
 		{"twitter", TwitterSVG},
