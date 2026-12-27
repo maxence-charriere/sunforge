@@ -30,6 +30,8 @@ type Crucible interface {
 	Ads(...app.UI) Crucible
 	Notifications(...app.UI) Crucible
 	NotificationsBadge(bool) Crucible
+	WithFollowMeMenuSection() Crucible
+	Loading(string, string, bool, error) Crucible
 }
 
 // NewCrucible creates a responsive application layout for the named application.
@@ -45,19 +47,24 @@ func NewCrucible(appName string) Crucible {
 type crucible struct {
 	app.Compo
 
-	IID                 string
-	IClass              string
-	IIcon               string
-	IAppName            string
-	IVersion            string
-	IMenu               []app.UI
-	IIndex              []app.UI
-	INav                []app.UI
-	IContent            []app.UI
-	IFooter             []app.UI
-	IAds                []app.UI
-	INotifications      []app.UI
-	INotificationsBadge bool
+	IID                      string
+	IClass                   string
+	IIcon                    string
+	IAppName                 string
+	IVersion                 string
+	IMenu                    []app.UI
+	IIndex                   []app.UI
+	INav                     []app.UI
+	IContent                 []app.UI
+	IFooter                  []app.UI
+	IAds                     []app.UI
+	INotifications           []app.UI
+	INotificationsBadge      bool
+	IWithFollowMeMenuSection bool
+	ILoading                 bool
+	ILoadingTitle            string
+	ILoadingDescription      string
+	ILoadingError            error
 
 	panePopped           bool
 	notificationsVisible bool
@@ -136,6 +143,19 @@ func (c *crucible) NotificationsBadge(v bool) Crucible {
 	return c
 }
 
+func (c *crucible) WithFollowMeMenuSection() Crucible {
+	c.IWithFollowMeMenuSection = true
+	return c
+}
+
+func (c *crucible) Loading(title string, description string, show bool, err error) Crucible {
+	c.ILoading = show
+	c.ILoadingTitle = title
+	c.ILoadingDescription = description
+	c.ILoadingError = err
+	return c
+}
+
 func (c *crucible) OnMount(ctx app.Context) {
 	ctx.Handle(showPop, c.handleShowPop)
 	ctx.Handle(hidePop, c.handleHidePop)
@@ -199,6 +219,7 @@ func (c *crucible) Render() app.UI {
 						),
 					app.Div().
 						Class("vi-crucible-menu").
+						Class(StyleFromBool("vi-crucible-menu-follow-me-section", c.IWithFollowMeMenuSection)).
 						Body(c.IMenu...),
 					app.Div().
 						Class("vi-crucible-index").
@@ -210,14 +231,21 @@ func (c *crucible) Render() app.UI {
 				Body(
 					app.Main().
 						ID(PageTopID).
-						Body(c.IContent...),
+						Body(
+							app.If(c.ILoading || c.ILoadingError != nil, func() app.UI {
+								return NewLoader().
+									Expand().
+									Title(app.H1().Text(c.ILoadingTitle)).
+									Description(c.ILoadingDescription).
+									Err(c.ILoadingError)
+							}).ElseSlice(func() []app.UI {
+								return c.IContent
+							}),
+						),
 					app.Footer().
 						Class("vi-unselectable").
 						Body(
 							app.Ul().Body(
-								app.Range(c.IFooter).Slice(func(i int) app.UI {
-									return app.Li().Body(c.IFooter[i])
-								}),
 								NewMediaObject().
 									InLi().
 									AsA().
@@ -230,8 +258,14 @@ func (c *crucible) Render() app.UI {
 									Class(StyleFromURLPath("accent", "/privacy")).
 									Href("/privacy").
 									Text("Privacy Policy"),
+								app.Range(c.IFooter).Slice(func(i int) app.UI {
+									return app.Li().Body(c.IFooter[i])
+								}),
 								NewMediaObject().
 									InLi().
+									AsA().
+									Class(StyleFromURLPath("accent", "/about")).
+									Href("/about").
 									SVGIcon(CopyrightSVG).
 									Textf("%v %s",
 										c.currentYear,
@@ -249,8 +283,19 @@ func (c *crucible) Render() app.UI {
 						NewMediaObject().
 							InLi().
 							AsButton().
-							SVGIcon(MenuSVG).
-							OnClick(c.popPane),
+							WithMediaBorder().
+							WithMediaRounded().
+							OnClick(c.popPane).
+							Image(c.IIcon).
+							Alt("").
+							Help("Open menu"),
+						NewMediaObject().
+							InLi().
+							AsButton().
+							Class(Disabled(!CanNavigateBack())).
+							OnClick(NavigateBack).
+							SVGIcon(ArrowLeftSVG).
+							Help("Go back"),
 						app.Range(c.INav).
 							Slice(func(i int) app.UI {
 								return app.Li().Body(c.INav[i])
@@ -259,14 +304,16 @@ func (c *crucible) Render() app.UI {
 							InLi().
 							AsButton().
 							SVGIcon(ShareSVG).
-							OnClick(ShareCurrentURL),
+							OnClick(ShareCurrentURL).
+							Help("Share"),
 						app.If(c.installVisible, func() app.UI {
 							if !c.appleBrowser {
 								return NewMediaObject().
 									InLi().
 									AsButton().
+									OnClick(InstallPWA).
 									SVGIcon(InstallSVG).
-									OnClick(InstallPWA)
+									Helpf("Install %s", c.IAppName)
 							}
 							return NewPoppable().
 								WithoutHover().
@@ -274,7 +321,8 @@ func (c *crucible) Render() app.UI {
 									NewMediaObject().
 										InLi().
 										AsButton().
-										SVGIcon(InstallSVG),
+										SVGIcon(InstallSVG).
+										Helpf("Install %s", c.IAppName),
 								).
 								Pop(NewHowToInstallOnAppleDevices(c.IAppName))
 						}),
@@ -282,8 +330,9 @@ func (c *crucible) Render() app.UI {
 							InLi().
 							AsButton().
 							Class(StyleFromBool("vi-crucible-notifications-badge", c.INotificationsBadge)).
+							OnClick(c.showNotifications).
 							SVGIcon(BellSVG).
-							OnClick(c.showNotifications),
+							Help("Notifications"),
 					),
 				),
 

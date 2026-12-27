@@ -10,7 +10,6 @@ import (
 type InfoBar interface {
 	app.Composer
 
-	WithBorder() InfoBar
 	ID(v string) InfoBar
 	Class(v ...string) InfoBar
 	Help(v string) InfoBar
@@ -18,6 +17,7 @@ type InfoBar interface {
 	Value(v float64) InfoBar
 	Max(v float64) InfoBar
 	Tags(v ...app.UI) InfoBar
+	WithoutBar(v bool) InfoBar
 }
 
 func NewInfoBar() InfoBar {
@@ -27,21 +27,16 @@ func NewInfoBar() InfoBar {
 type infoBar struct {
 	app.Compo
 
-	IID         string
-	IClass      string
-	IHelp       string
-	IValue      float64
-	IMax        float64
-	IWithBorder bool
-	ITags       []app.UI
+	IWihoutBar bool
+	IID        string
+	IClass     string
+	IHelp      string
+	IValue     float64
+	IMax       float64
+	ITags      []app.UI
 
 	initOnce sync.Once
 	fill     bool
-}
-
-func (b *infoBar) WithBorder() InfoBar {
-	b.IWithBorder = true
-	return b
 }
 
 func (b *infoBar) ID(v string) InfoBar {
@@ -78,6 +73,11 @@ func (b *infoBar) Tags(v ...app.UI) InfoBar {
 	return b
 }
 
+func (b *infoBar) WithoutBar(v bool) InfoBar {
+	b.IWihoutBar = v
+	return b
+}
+
 func (b *infoBar) Render() app.UI {
 	return NewObserver().
 		OnBecomeVisible(b.whenVisible).
@@ -85,20 +85,22 @@ func (b *infoBar) Render() app.UI {
 			app.Div().
 				ID(b.IID).
 				Class("vi-infobar").
-				Class(StyleFromBool("vi-infobar-with-border", b.IWithBorder)).
 				Class(b.IClass).
 				Title(b.IHelp).
 				Body(
-					app.Div().
-						Role("img").
-						Body(
-							app.If(!b.fill, func() app.UI {
-								return app.Div()
-							}).Else(func() app.UI {
-								return app.Div().
-									Style("transform", fmt.Sprintf("translateX(-%.3f%%)", 100-(b.IValue*100/b.IMax)))
-							}),
-						),
+					app.If(!b.IWihoutBar, func() app.UI {
+						return app.Div().
+							Role("img").
+							Body(
+								app.If(!b.fill, func() app.UI {
+									return app.Div()
+								}).Else(func() app.UI {
+									return app.Div().
+										Style("transform", fmt.Sprintf("translateX(-%.3f%%)", 100-(b.IValue*100/b.IMax)))
+								}),
+							)
+					}),
+
 					app.If(len(b.ITags) != 0, func() app.UI {
 						return NewBox().
 							AsUl().

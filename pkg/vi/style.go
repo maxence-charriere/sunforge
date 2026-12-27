@@ -26,6 +26,13 @@ func StyleFromURLPath(className string, path string) string {
 	return StyleFromBool(className, strings.HasPrefix(pagePath, path))
 }
 
+// StyleFromEqualURLPath returns className when the current URL path exactly
+// matches the given path, otherwise an empty string.
+func StyleFromEqualURLPath(className string, path string) string {
+	pagePath := app.Window().URL().Path
+	return StyleFromBool(className, pagePath == path)
+}
+
 // StyleFromURLFragment returns className when the current URL fragment
 // matches the given fragment.
 func StyleFromURLFragment(className string, fragment string) string {

@@ -11,11 +11,13 @@ import (
 type MediaObject interface {
 	app.Composer
 
+	As(v string) MediaObject
 	AsH1() MediaObject
 	AsH2() MediaObject
 	AsH3() MediaObject
 	AsHeader() MediaObject
 	AsA() MediaObject
+	AsDt() MediaObject
 	AsLi() MediaObject
 	InLi() MediaObject
 	AsButton() MediaObject
@@ -46,7 +48,6 @@ type MediaObject interface {
 	Relf(format string, v ...any) MediaObject
 	Alt(v string) MediaObject
 	Altf(format string, v ...any) MediaObject
-	Lazy(v bool) MediaObject
 	Order(v int) MediaObject
 	Text(v string) MediaObject
 	Textf(format string, v ...any) MediaObject
@@ -83,40 +84,44 @@ type mediaObject struct {
 	IHref                    string
 	IRel                     string
 	IAlt                     string
-	ILazy                    bool
 	IOrder                   int
 	IContent                 []app.UI
 	IOnClick                 app.EventHandler
 }
 
-func (o *mediaObject) AsH1() MediaObject {
-	o.IRoot = "h1"
+func (o *mediaObject) As(v string) MediaObject {
+	if v != "" {
+		o.IRoot = v
+	}
 	return o
+}
+
+func (o *mediaObject) AsH1() MediaObject {
+	return o.As("h1")
 }
 
 func (o *mediaObject) AsH2() MediaObject {
-	o.IRoot = "h2"
-	return o
+	return o.As("h2")
 }
 
 func (o *mediaObject) AsH3() MediaObject {
-	o.IRoot = "h3"
-	return o
+	return o.As("h3")
 }
 
 func (o *mediaObject) AsHeader() MediaObject {
-	o.IRoot = "header"
-	return o
+	return o.As("header")
 }
 
 func (o *mediaObject) AsA() MediaObject {
-	o.IRoot = "a"
-	return o
+	return o.As("a")
+}
+
+func (o *mediaObject) AsDt() MediaObject {
+	return o.As("dt")
 }
 
 func (o *mediaObject) AsLi() MediaObject {
-	o.IRoot = "li"
-	return o
+	return o.As("li")
 }
 
 func (o *mediaObject) InLi() MediaObject {
@@ -205,18 +210,17 @@ func (o *mediaObject) Class(v string) MediaObject {
 }
 
 func (o *mediaObject) SVGIcon(v string) MediaObject {
-	o.IMedia = NewSVG().Data(v)
+	if v != "" {
+		o.IMedia = NewSVG().Data(v)
+	}
 	return o
 }
 
 func (o *mediaObject) Image(v string) MediaObject {
-	img := app.Img().
+	o.IMedia = app.Img().
 		Alt(o.IAlt).
+		Loading("lazy").
 		Src(v)
-	if o.ILazy {
-		img = img.Loading("lazy")
-	}
-	o.IMedia = img
 	return o
 }
 
@@ -241,14 +245,6 @@ func (o *mediaObject) Alt(v string) MediaObject {
 
 func (o *mediaObject) Altf(format string, v ...any) MediaObject {
 	return o.Alt(fmt.Sprintf(format, v...))
-}
-
-func (o *mediaObject) Lazy(v bool) MediaObject {
-	o.ILazy = v
-	if img, ok := o.IMedia.(app.HTMLImg); ok && o.ILazy {
-		o.IMedia = img.Loading("lazy")
-	}
-	return o
 }
 
 func (o *mediaObject) Help(v string) MediaObject {
