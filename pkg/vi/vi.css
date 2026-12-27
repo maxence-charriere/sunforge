@@ -1276,6 +1276,14 @@ button {
   min-height: var(--tiles_item_min_height);
 }
 
+.vi-tiles-large-gap {
+  --tiles_gap: 24px 12px;
+}
+
+.vi-tiles-xlarge-gap {
+  --tiles_gap: 36px 12px;
+}
+
 /*
 **
 ** Loader
