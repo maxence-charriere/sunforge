@@ -416,6 +416,7 @@ button {
   display: grid;
   grid-template-columns: var(--crucible_columns);
   grid-template-rows: var(--crucible_nav_height) 1fr;
+  overflow: hidden;
 }
 
 .vi-crucible-overlay {
