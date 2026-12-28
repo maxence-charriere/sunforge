@@ -150,3 +150,9 @@ func (p *poppable) onClick(ctx app.Context, e app.Event) {
 	e.StopImmediatePropagation()
 	ctx.NewActionWithValue(showPop, p.IPop, app.T("fullscreen", true))
 }
+
+// CloseCruciblePop closes the fullscreen popover displayed by a Crucible.
+// It has no effect if no fullscreen popover is open.
+func CloseCruciblePop(ctx app.Context) {
+	ctx.NewAction(closePop)
+}
