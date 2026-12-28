@@ -119,7 +119,6 @@ func (b *banner) Render() app.UI {
 		Class("vi-banner").
 		Class(IfTrue(b.IWithFullHeight, "vi-banner-full")).
 		Class(IfTrue(b.IWithImageAlignedTop, "vi-banner-image-top")).
-		Class("vi-unselectable").
 		Class(b.IClass).
 		Body(
 			app.Div().
@@ -133,11 +132,13 @@ func (b *banner) Render() app.UI {
 						return app.Div().Body(b.IContent...)
 					}),
 					app.If(len(b.INav) != 0, func() app.UI {
-						return app.Ul().Body(
-							app.Range(b.INav).Slice(func(i int) app.UI {
-								return app.Li().Body(b.INav[i])
-							}),
-						)
+						return app.Ul().
+							Class("vi-unselectable").
+							Body(
+								app.Range(b.INav).Slice(func(i int) app.UI {
+									return app.Li().Body(b.INav[i])
+								}),
+							)
 					}),
 				),
 		)
