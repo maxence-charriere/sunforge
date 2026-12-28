@@ -49,6 +49,7 @@ type Box interface {
 	Text(v string) Box
 	Textf(format string, v ...any) Box
 	OnClick(v app.EventHandler) Box
+	OnAuxClick(v app.EventHandler) Box
 }
 
 func NewBox() Box {
@@ -82,6 +83,7 @@ type box struct {
 	IStart                    int
 	IContent                  []app.UI
 	IOnClick                  app.EventHandler
+	IOnAuxClick               app.EventHandler
 }
 
 func (b *box) AsA() Box {
@@ -278,6 +280,11 @@ func (b *box) OnClick(v app.EventHandler) Box {
 	return b
 }
 
+func (b *box) OnAuxClick(v app.EventHandler) Box {
+	b.IOnAuxClick = v
+	return b
+}
+
 func (b *box) Render() app.UI {
 	root := app.Elem(b.IRootType).
 		ID(b.IID).
@@ -319,6 +326,9 @@ func (b *box) Render() app.UI {
 	}
 	if b.IOnClick != nil {
 		root = root.OnClick(b.IOnClick)
+	}
+	if b.IOnAuxClick != nil {
+		root.On("auxclick", b.IOnAuxClick)
 	}
 	return root
 }
