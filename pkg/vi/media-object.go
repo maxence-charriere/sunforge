@@ -28,6 +28,7 @@ type MediaObject interface {
 	WithNormalMedia() MediaObject
 	WithLargeMedia() MediaObject
 	WithExtraLargeMedia() MediaObject
+	WithEllipsis() MediaObject
 	WithControls() MediaObject
 	WithoutMediaBorder() MediaObject
 	WithoutRoundedMedia() MediaObject
@@ -166,6 +167,11 @@ func (o *mediaObject) WithExtraLargeMedia() MediaObject {
 	return o
 }
 
+func (o *mediaObject) WithEllipsis() MediaObject {
+	o.IWithEllipsis = true
+	return o
+}
+
 func (o *mediaObject) WithControls() MediaObject {
 	o.IWithControls = true
 	return o
@@ -267,7 +273,9 @@ func (o *mediaObject) Order(v int) MediaObject {
 }
 
 func (o *mediaObject) Text(v string) MediaObject {
-	content := app.Text(v)
+	content := app.Div().
+		Class(StyleFromBool("text-ellipsis", o.IWithEllipsis)).
+		Text(v)
 	if o.IMedia == nil {
 		return o.SVGIcon(SVGIconByTitle(v)).
 			Content(content)

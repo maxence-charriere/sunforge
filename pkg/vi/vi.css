@@ -593,6 +593,7 @@ button {
   grid-column: 1 / span 1;
   grid-row: 2 / span 1;
   padding: 0 var(--crucible_content_padding_w);
+  overflow: hidden;
 }
 
 .vi-crucible-pane .vi-crucible-menu-follow-me-section>ul:last-of-type {
@@ -605,6 +606,7 @@ button {
   grid-column: 2 / span 1;
   grid-row: 2 / span 1;
   padding: 0 var(--crucible_content_padding_w);
+  overflow: hidden;
 }
 
 .vi-crucible-pane h2 {
@@ -1845,6 +1847,7 @@ figure.vi-box {
   font-size: var(--body_font_size);
   text-align: initial;
   background: transparent;
+  overflow: hidden;
 }
 
 .vi-media-object.vi-media-object-only-media {
