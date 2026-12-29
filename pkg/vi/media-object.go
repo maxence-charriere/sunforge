@@ -24,15 +24,13 @@ type MediaObject interface {
 	AsFigCaption() MediaObject
 	WithHorizontalCentering() MediaObject
 	WithMinSize() MediaObject
-	WithBackground() MediaObject
-	WithMediaRounded() MediaObject
-	WithMediaBorder() MediaObject
 	WithSmallMedia() MediaObject
 	WithNormalMedia() MediaObject
 	WithLargeMedia() MediaObject
 	WithExtraLargeMedia() MediaObject
 	WithControls() MediaObject
 	WithoutMediaBorder() MediaObject
+	WithoutRoundedMedia() MediaObject
 	Vertical() MediaObject
 	ID(v string) MediaObject
 	Class(v string) MediaObject
@@ -70,11 +68,10 @@ type mediaObject struct {
 	IOuterElem               string
 	IWithHorizontalCentering bool
 	IWithMinSize             bool
-	IWithBackground          bool
-	IWithMediaBorder         bool
-	IWithMediaRounded        bool
 	IWithControls            bool
 	IWithoutMediaBorder      bool
+	IWithoutRoundedMedia     bool
+	IWithEllipsis            bool
 	IVertical                bool
 	IMediaSize               string
 	IID                      string
@@ -149,21 +146,6 @@ func (o *mediaObject) WithMinSize() MediaObject {
 	return o
 }
 
-func (o *mediaObject) WithBackground() MediaObject {
-	o.IWithBackground = true
-	return o
-}
-
-func (o *mediaObject) WithMediaRounded() MediaObject {
-	o.IWithMediaRounded = true
-	return o
-}
-
-func (o *mediaObject) WithMediaBorder() MediaObject {
-	o.IWithMediaBorder = true
-	return o
-}
-
 func (o *mediaObject) WithSmallMedia() MediaObject {
 	o.IMediaSize = "vi-media-object-with-media-small"
 	return o
@@ -191,6 +173,11 @@ func (o *mediaObject) WithControls() MediaObject {
 
 func (o *mediaObject) WithoutMediaBorder() MediaObject {
 	o.IWithoutMediaBorder = true
+	return o
+}
+
+func (o *mediaObject) WithoutRoundedMedia() MediaObject {
+	o.IWithoutRoundedMedia = true
 	return o
 }
 
@@ -309,9 +296,7 @@ func (o *mediaObject) Render() app.UI {
 		Class(StyleFromBool("vi-media-object-only-media", len(o.IContent) == 0)).
 		Class(StyleFromBool("vi-media-object-with-horizontal-centering", o.IWithHorizontalCentering)).
 		Class(StyleFromBool("vi-media-object-with-min-size", o.IWithMinSize)).
-		Class(StyleFromBool("vi-media-object-with-background", o.IWithBackground)).
-		Class(StyleFromBool("vi-media-object-with-media-rounded", o.IWithMediaRounded)).
-		Class(StyleFromBool("vi-media-object-with-media-border", o.IWithMediaBorder)).
+		Class(StyleFromBool("vi-media-object-without-rounded-media", o.IWithoutRoundedMedia)).
 		Class(StyleFromBool("vi-media-object-without-media-border", o.IWithoutMediaBorder)).
 		Class(StyleFromBool("vi-media-object-with-controls", o.IWithControls)).
 		Class(o.IMediaSize).

@@ -1817,9 +1817,9 @@ figure.vi-box {
   --media_object_media_size_xxlarge: 90px;
   --media_object_media_size: var(--media_object_media_size_normal);
   --media_object_media_color: currentColor;
-  --media_object_media_border_size: 1px;
   --media_object_media_border_color: var(--line_color);
-  --media_object_media_border_radius: 0;
+  --media_object_media_border: 1px solid var(--media_object_media_border_color);
+  --media_object_media_border_radius: 50%;
   --media_object_button_transition: 0.2s all;
   --media_object_button_transform_hover: scale(1.12);
   --media_object_button_transform_press: scale(0.98);
@@ -1884,28 +1884,13 @@ button.vi-media-object:active {
   transform: var(--media_object_button_transform_press);
 }
 
-.vi-media-object.vi-media-object-with-background {
-  padding: var(--media_object_background_padding);
-  background: var(--box_background);
-  border: var(--box_border);
-  border-radius: var(--box_border_radius);
-}
-
-a.vi-media-object.vi-media-object-with-background:hover,
-a.vi-media-object.vi-media-object-with-background:active,
-button.vi-media-object.vi-media-object-with-background:hover,
-button.vi-media-object.vi-media-object-with-background:active {
-  --media_object_button_transform_hover: var(--box_transform_hover);
-  --media_object_button_transform_press: var(--box_transform_press);
-  background: var(--media_object_background_hover);
-}
-
 .vi-media-object img,
 .vi-media-object svg {
   position: relative;
+  box-sizing: border-box;
   height: var(--media_object_media_size);
   width: var(--media_object_media_size);
-  border: none;
+  border: var(--media_object_media_border);
   border-radius: var(--media_object_media_border_radius);
   flex-shrink: 0;
   flex-grow: 0;
@@ -1916,18 +1901,9 @@ button.vi-media-object.vi-media-object-with-background:active {
   overflow: hidden;
 }
 
-.vi-media-object.vi-media-object-with-media-border img,
-.vi-media-object.vi-media-object-with-media-border svg {
-  height: calc(var(--media_object_media_size) - 2 * var(--media_object_media_border_size));
-  width: calc(var(--media_object_media_size) - 2 * var(--media_object_media_border_size));
-  border: var(--media_object_media_border_size) solid var(--media_object_media_border_color);
-}
-
 .vi-media-object.vi-media-object-without-media-border img,
 .vi-media-object.vi-media-object-without-media-border svg {
-  height: var(--media_object_media_size);
-  width: var(--media_object_media_size);
-  border: none;
+  --media_object_media_border: 0;
 }
 
 .vi-media-object.vi-media-object-with-media-small {
@@ -1968,8 +1944,8 @@ h4.vi-media-object,
   font-size: var(--h4);
 }
 
-.vi-media-object.vi-media-object-with-media-rounded {
-  --media_object_media_border_radius: 50%;
+.vi-media-object.vi-media-object-without-rounded-media {
+  --media_object_media_border_radius: 0;
 }
 
 .vi-media-object.vi-media-object-with-controls {

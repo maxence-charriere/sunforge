@@ -284,8 +284,6 @@ func (c *crucible) Render() app.UI {
 						NewMediaObject().
 							InLi().
 							AsButton().
-							WithMediaBorder().
-							WithMediaRounded().
 							OnClick(c.popPane).
 							Image(c.IIcon).
 							Alt("").
