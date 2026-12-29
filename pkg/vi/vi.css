@@ -322,7 +322,7 @@ button {
 
 .disabled {
   pointer-events: none !important;
-  opacity: 0.4;
+  opacity: 0.5;
 }
 
 .invisible {
@@ -694,7 +694,6 @@ button {
   display: var(--crucible_pop_display);
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
   overflow-x: hidden;
   overflow-y: hidden;
   pointer-events: none;
