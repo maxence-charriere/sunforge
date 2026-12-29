@@ -227,6 +227,7 @@ func (c *crucible) Render() app.UI {
 				),
 
 			app.Div().
+				ID("vi-scroll-container").
 				Class("vi-crucible-content").
 				Body(
 					app.Main().
