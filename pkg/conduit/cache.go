@@ -15,6 +15,14 @@ type CachePurger interface {
 	Purge(ctx context.Context, paths ...string) error
 }
 
+// NoopCachePurger implements [CachePurger] without purging any cached content.
+type NoopCachePurger struct{}
+
+// Purge does nothing and returns nil.
+func (NoopCachePurger) Purge(ctx context.Context, paths ...string) error {
+	return nil
+}
+
 // Returns an http.Handler that set responses to GET requests with a
 // Control-Cache header to max-age with the given duration.
 //
