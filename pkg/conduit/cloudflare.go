@@ -13,11 +13,11 @@ import (
 	"github.com/maxence-charriere/go-app/v11/pkg/errors"
 )
 
-// CloudfarePurger implements [CachePurger] using Cloudflare's cache purge API.
+// CloudflarePurger implements [CachePurger] using Cloudflare's cache purge API.
 // Purge targets the given paths under Endpoint. With no paths, it purges all
 // cached content in the zone, including content outside Endpoint.
 // Configure its fields before the first call to Purge.
-type CloudfarePurger struct {
+type CloudflarePurger struct {
 	// ZoneID identifies the Cloudflare zone whose cache is purged.
 	ZoneID string
 
@@ -44,7 +44,7 @@ type CloudfarePurger struct {
 	initOnce sync.Once
 }
 
-func (p *CloudfarePurger) init() {
+func (p *CloudflarePurger) init() {
 	if p.Transport == nil {
 		p.Transport = http.DefaultTransport
 	}
@@ -60,7 +60,7 @@ func (p *CloudfarePurger) init() {
 	p.Endpoint = strings.TrimRight(p.Endpoint, "/")
 }
 
-func (p *CloudfarePurger) Purge(ctx context.Context, paths ...string) error {
+func (p *CloudflarePurger) Purge(ctx context.Context, paths ...string) error {
 	p.initOnce.Do(p.init)
 
 	urls := make([]string, 0, len(paths))
