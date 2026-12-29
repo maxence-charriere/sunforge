@@ -1,11 +1,19 @@
 package conduit
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"sync"
 	"time"
 )
+
+// CachePurger purges cached content.
+type CachePurger interface {
+	// Purge removes cached content for the given URL paths.
+	// If no paths are provided, Purge removes all cached content.
+	Purge(ctx context.Context, paths ...string) error
+}
 
 // Returns an http.Handler that set responses to GET requests with a
 // Control-Cache header to max-age with the given duration.
