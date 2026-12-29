@@ -273,13 +273,20 @@ func (o *mediaObject) Order(v int) MediaObject {
 }
 
 func (o *mediaObject) Text(v string) MediaObject {
-	content := app.Div().
-		Class(StyleFromBool("text-ellipsis", o.IWithEllipsis)).
-		Text(v)
+	var content app.UI
+	if o.IWithEllipsis {
+		content = app.Div().
+			Class("text-ellipsis").
+			Text(v)
+	} else {
+		content = app.Text(v)
+	}
+
 	if o.IMedia == nil {
 		return o.SVGIcon(SVGIconByTitle(v)).
 			Content(content)
 	}
+
 	return o.Content(content)
 }
 
