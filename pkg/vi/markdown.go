@@ -32,6 +32,13 @@ func NewMarkdown(md string) Markdown {
 	}
 }
 
+// NewMarkdownf formats according to a format specifier and returns a Markdown
+// component, trimming leading and trailing whitespace. The component uses a div
+// container by default.
+func NewMarkdownf(format string, v ...any) Markdown {
+	return NewMarkdown(fmt.Sprintf(format, v...))
+}
+
 type markdown struct {
 	app.Compo
 
