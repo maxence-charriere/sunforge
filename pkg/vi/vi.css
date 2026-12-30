@@ -726,9 +726,10 @@ button {
 }
 
 .vi-crucible-pop>* {
+  width: var(--crucible_pop_item_width);
   flex-grow: 0;
   flex-shrink: var(--crucible_pop_item_shrink);
-  flex-basis: var(--crucible_pop_item_width);
+  flex-basis: auto;
 }
 
 .vi-crucible-notifications {
